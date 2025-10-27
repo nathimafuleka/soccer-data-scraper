@@ -2,6 +2,12 @@
 
 A modern web application powered by Python to scrape and display data from the Premier Soccer League (PSL) Match Centre (https://psl.co.za/matchcentre), including fixtures, results, league standings, and live scores.
 
+## 🚀 Quick Start
+
+**Want to deploy immediately?** Read **[QUICK_DEPLOY.md](QUICK_DEPLOY.md)** for a 15-minute deployment guide!
+
+**Running locally?** See installation instructions below.
+
 ## Features
 
 - **Live Scores** 🔴 - Real-time match updates with auto-refresh
@@ -191,6 +197,26 @@ You can also use the built-in demo mode in the Live Scores tab (click the 🎬 D
 - Clear npm cache: `npm cache clean --force`
 - Delete `node_modules` and reinstall: `rm -rf node_modules && npm install`
 - Check that port 3000 is not in use
+
+## 🚀 Deployment
+
+Ready to deploy your app? We've got you covered!
+
+### Quick Deploy (15 minutes)
+📖 **[QUICK_DEPLOY.md](QUICK_DEPLOY.md)** - Fast deployment to Render or Railway
+
+### Detailed Deployment
+📖 **[DEPLOYMENT.md](DEPLOYMENT.md)** - Complete guide for Render, Railway, and Heroku
+
+### Deployment Checklist
+✅ **[DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md)** - Step-by-step checklist
+
+### Deployment Files Included
+- ✅ `Procfile` - For Heroku
+- ✅ `runtime.txt` - Python version specification
+- ✅ `render.yaml` - For Render one-click deploy
+- ✅ `.github/workflows/ci.yml` - GitHub Actions CI/CD
+- ✅ `requirements.txt` - Includes Gunicorn for production
 
 ## License
 
