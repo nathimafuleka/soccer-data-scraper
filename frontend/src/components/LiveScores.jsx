@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Radio, RefreshCw, AlertCircle } from 'lucide-react';
+import { Radio, RefreshCw, AlertCircle, Play } from 'lucide-react';
+import { API_ENDPOINTS } from '../config';
 
 const LiveScores = () => {
   const [liveMatches, setLiveMatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [lastUpdate, setLastUpdate] = useState(null);
   const [demoMode, setDemoMode] = useState(false);
 
   const getDemoData = () => {
@@ -57,7 +57,7 @@ const LiveScores = () => {
         }, 500);
       } else {
         // Fetch real data
-        const response = await fetch('http://localhost:5000/api/live-scores');
+        const response = await fetch(API_ENDPOINTS.liveScores);
         const data = await response.json();
         
         if (data.success) {

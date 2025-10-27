@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Trophy, RefreshCw, AlertCircle, Calendar, MapPin } from 'lucide-react';
+import { Trophy, RefreshCw, AlertCircle } from 'lucide-react';
+import { API_ENDPOINTS } from '../config';
 
 const Results = () => {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
   const fetchResults = async () => {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch('http://localhost:5000/api/results');
+      const response = await fetch(API_ENDPOINTS.results);
       const data = await response.json();
       
       if (data.success) {

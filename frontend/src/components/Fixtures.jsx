@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, RefreshCw, AlertCircle, MapPin } from 'lucide-react';
+import { API_ENDPOINTS } from '../config';
 
 const Fixtures = () => {
   const [fixtures, setFixtures] = useState([]);
@@ -10,7 +11,7 @@ const Fixtures = () => {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch('http://localhost:5000/api/fixtures');
+      const response = await fetch(API_ENDPOINTS.fixtures);
       const data = await response.json();
       
       if (data.success) {

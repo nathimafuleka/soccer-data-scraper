@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { TrendingUp, RefreshCw, AlertCircle, Award } from 'lucide-react';
+import { TrendingUp, RefreshCw, AlertCircle } from 'lucide-react';
+import { API_ENDPOINTS } from '../config';
 
 const Standings = () => {
   const [standings, setStandings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
   const fetchStandings = async () => {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch('http://localhost:5000/api/log');
+      const response = await fetch(API_ENDPOINTS.log);
       const data = await response.json();
       
       if (data.success) {
