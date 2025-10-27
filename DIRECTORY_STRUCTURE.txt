@@ -1,0 +1,278 @@
+PSL DATA HUB - COMPLETE DIRECTORY STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+soccerData/
+│
+├── 📄 DOCUMENTATION FILES (Read These First!)
+│   ├── START_HERE.txt              ← Quick visual reference guide
+│   ├── GET_STARTED.md              ← Complete getting started guide
+│   ├── QUICKSTART.md               ← 5-minute quick start
+│   ├── README.md                   ← Full project documentation
+│   ├── PROJECT_SUMMARY.md          ← Project overview
+│   ├── ARCHITECTURE.md             ← System architecture & diagrams
+│   ├── FEATURES.md                 ← Detailed features documentation
+│   ├── SETUP_CHECKLIST.md          ← Setup verification checklist
+│   ├── COMPLETION_SUMMARY.md       ← Project completion summary
+│   └── DIRECTORY_STRUCTURE.txt     ← This file
+│
+├── 🐍 BACKEND FILES (Python/Flask)
+│   ├── app.py                      ← Flask REST API (6 endpoints)
+│   ├── scraper.py                  ← PSL web scraper (BeautifulSoup4)
+│   ├── test_scraper.py             ← Scraper testing utility
+│   ├── requirements.txt            ← Python dependencies
+│   └── index.html                  ← API documentation page
+│
+├── ⚛️ FRONTEND FILES (React/Vite)
+│   └── frontend/
+│       ├── 📄 Configuration
+│       │   ├── package.json        ← Node dependencies & scripts
+│       │   ├── vite.config.js      ← Vite config with proxy
+│       │   └── index.html          ← HTML template
+│       │
+│       └── src/
+│           ├── 🎨 Main App
+│           │   ├── App.jsx         ← Main component with tabs
+│           │   ├── App.css         ← Complete styling (8000+ lines)
+│           │   ├── main.jsx        ← React entry point
+│           │   └── index.css       ← Base styles
+│           │
+│           └── components/
+│               ├── LiveScores.jsx  ← Live scores (auto-refresh)
+│               ├── Fixtures.jsx    ← Upcoming fixtures
+│               ├── Results.jsx     ← Recent results
+│               └── Standings.jsx   ← League table
+│
+├── 🚀 STARTUP SCRIPTS (Windows Batch Files)
+│   ├── start_all.bat               ← Start both servers (EASIEST!)
+│   ├── start_backend.bat           ← Start Flask only
+│   └── start_frontend.bat          ← Start React only
+│
+├── ⚙️ CONFIGURATION FILES
+│   ├── .gitignore                  ← Git ignore rules
+│   └── .env.example                ← Environment variables template
+│
+└── 📁 GENERATED FOLDERS (Created on first run)
+    ├── venv/                       ← Python virtual environment
+    ├── frontend/node_modules/      ← Node packages
+    └── frontend/build/             ← Production build (after npm run build)
+
+
+FILE COUNT SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+Documentation:        10 files
+Backend (Python):      5 files
+Frontend (React):     11 files
+Startup Scripts:       3 files
+Configuration:         2 files
+─────────────────────────────────
+TOTAL:                31 files
+
+
+KEY FILES TO KNOW
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 TO START THE APP:
+   → start_all.bat                  (Double-click this!)
+
+📖 TO LEARN HOW TO USE:
+   → START_HERE.txt                 (Read this first)
+   → GET_STARTED.md                 (Complete guide)
+
+🔧 TO CUSTOMIZE:
+   → frontend/src/App.css           (Change colors/design)
+   → scraper.py                     (Modify scraper logic)
+   → app.py                         (Add API endpoints)
+
+🧪 TO TEST:
+   → test_scraper.py                (Test scraper)
+   → http://localhost:5000/api/health (Test API)
+
+📚 TO UNDERSTAND:
+   → ARCHITECTURE.md                (System design)
+   → PROJECT_SUMMARY.md             (Overview)
+   → FEATURES.md                    (Feature details)
+
+
+DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════════════
+
+Python Packages (requirements.txt):
+  • Flask==3.0.0                    Web framework
+  • flask-cors==4.0.0               CORS support
+  • requests==2.31.0                HTTP library
+  • beautifulsoup4==4.12.2          HTML parsing
+  • lxml==4.9.3                     XML/HTML parser
+
+Node Packages (package.json):
+  • react==18.2.0                   UI library
+  • react-dom==18.2.0               React DOM
+  • lucide-react==0.263.1           Icons
+  • vite==4.4.5                     Build tool
+  • @vitejs/plugin-react==4.0.3    Vite React plugin
+
+
+PORTS USED
+═══════════════════════════════════════════════════════════════════════════════
+
+Backend (Flask):      http://localhost:5000
+Frontend (React):     http://localhost:3000
+
+Change ports in:
+  • Backend:  app.py (line 78)
+  • Frontend: frontend/vite.config.js (line 7)
+
+
+API ENDPOINTS
+═══════════════════════════════════════════════════════════════════════════════
+
+GET /                           Serve frontend or API docs
+GET /api/fixtures               Get upcoming fixtures
+GET /api/results                Get recent results
+GET /api/log                    Get league standings
+GET /api/live-scores            Get live match scores
+GET /api/all                    Get all data at once
+GET /api/health                 Health check
+
+
+COMPONENT HIERARCHY
+═══════════════════════════════════════════════════════════════════════════════
+
+App.jsx
+├── Header
+│   ├── Logo (Trophy Icon)
+│   └── Subtitle
+├── Navigation Tabs
+│   ├── Live Scores Tab
+│   ├── Fixtures Tab
+│   ├── Results Tab
+│   └── Standings Tab
+├── Main Content
+│   └── Active Component
+│       ├── LiveScores.jsx
+│       ├── Fixtures.jsx
+│       ├── Results.jsx
+│       └── Standings.jsx
+└── Footer
+
+
+WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+1. User opens browser → http://localhost:3000
+2. React app loads → Shows PSL Data Hub UI
+3. User clicks tab → Component fetches data
+4. Frontend calls API → http://localhost:5000/api/xxx
+5. Flask receives request → Calls scraper
+6. Scraper fetches HTML → From psl.co.za
+7. BeautifulSoup parses → Extracts data
+8. Flask returns JSON → To frontend
+9. React updates UI → User sees data
+
+
+QUICK COMMANDS
+═══════════════════════════════════════════════════════════════════════════════
+
+Start Everything:
+  start_all.bat
+
+Start Backend Only:
+  start_backend.bat
+
+Start Frontend Only:
+  start_frontend.bat
+
+Test Scraper:
+  venv\Scripts\activate
+  python test_scraper.py
+
+Install Backend Dependencies:
+  pip install -r requirements.txt
+
+Install Frontend Dependencies:
+  cd frontend
+  npm install
+
+Build for Production:
+  cd frontend
+  npm run build
+
+Stop Servers:
+  Press Ctrl + C in each terminal
+
+
+CUSTOMIZATION GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+Change Colors:
+  → Edit frontend/src/App.css (lines 10-20, CSS variables)
+
+Change Ports:
+  → Backend: app.py (line 78)
+  → Frontend: frontend/vite.config.js (line 7)
+
+Add New API Endpoint:
+  1. Add method in scraper.py
+  2. Add route in app.py
+  3. Create component in frontend/src/components/
+  4. Import in App.jsx
+
+Modify Scraper Logic:
+  → Edit scraper.py (parsing methods)
+
+Change UI Layout:
+  → Edit frontend/src/App.jsx (structure)
+  → Edit frontend/src/App.css (styling)
+
+
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Backend won't start:
+  → Check Python version: python --version
+  → Reinstall packages: pip install -r requirements.txt --force-reinstall
+  → Check port 5000 is free
+
+Frontend won't start:
+  → Check Node version: node --version
+  → Clear cache: npm cache clean --force
+  → Reinstall: rm -rf node_modules && npm install
+  → Check port 3000 is free
+
+Data won't load:
+  → Check internet connection
+  → Verify PSL website accessible
+  → Check browser console (F12)
+  → Check backend terminal for errors
+
+Styling looks wrong:
+  → Clear browser cache (Ctrl + Shift + Delete)
+  → Hard refresh (Ctrl + F5)
+  → Check CSS files loaded (DevTools > Network)
+
+
+LEARNING RESOURCES
+═══════════════════════════════════════════════════════════════════════════════
+
+For Beginners:
+  1. Read START_HERE.txt
+  2. Read GET_STARTED.md
+  3. Run start_all.bat
+  4. Explore the UI
+
+For Developers:
+  1. Read ARCHITECTURE.md
+  2. Review code in app.py and scraper.py
+  3. Explore React components
+  4. Read inline code comments
+
+For Customization:
+  1. Read FEATURES.md
+  2. Experiment with App.css
+  3. Modify scraper.py
+  4. Add new components
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                    READY TO START? RUN: start_all.bat
+═══════════════════════════════════════════════════════════════════════════════

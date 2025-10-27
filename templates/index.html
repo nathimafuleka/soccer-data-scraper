@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer Data API - Backend Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .endpoint-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .endpoint-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .endpoint-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .endpoint-card .method {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #10b981;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .endpoint-card .url {
+            background: #f3f4f6;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 0.75rem;
+            word-break: break-all;
+        }
+
+        .endpoint-card .description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .endpoint-card button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .endpoint-card button:hover {
+            background: #5568d3;
+        }
+
+        .endpoint-card button:active {
+            transform: scale(0.98);
+        }
+
+        .response-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .response-section h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        #response {
+            background: #1f2937;
+            color: #10b981;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.1rem;
+            padding: 2rem;
+        }
+
+        .error {
+            color: #ef4444;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+            padding: 1rem;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚽ Soccer Data API</h1>
+            <p>Backend API Dashboard - Test All Endpoints</p>
+            <span class="status">🟢 Server Running</span>
+        </div>
+
+        <div class="endpoints">
+            <div class="endpoint-card">
+                <h3>🏥 Health Check</h3>
+                <span class="method">GET</span>
+                <div class="url">/api/health</div>
+                <p class="description">Check if the API server is running and healthy</p>
+                <button onclick="fetchData('/api/health')">Test Endpoint</button>
+            </div>
+
+            <div class="endpoint-card">
+                <h3>📅 Fixtures</h3>
+                <span class="method">GET</span>
+                <div class="url">/api/fixtures</div>
+                <p class="description">Get upcoming PSL match fixtures with dates and venues</p>
+                <button onclick="fetchData('/api/fixtures')">Test Endpoint</button>
+            </div>
+
+            <div class="endpoint-card">
+                <h3>🏆 Results</h3>
+                <span class="method">GET</span>
+                <div class="url">/api/results</div>
+                <p class="description">Get recent PSL match results with final scores</p>
+                <button onclick="fetchData('/api/results')">Test Endpoint</button>
+            </div>
+
+            <div class="endpoint-card">
+                <h3>📊 Standings</h3>
+                <span class="method">GET</span>
+                <div class="url">/api/log</div>
+                <p class="description">Get current PSL league standings and statistics</p>
+                <button onclick="fetchData('/api/log')">Test Endpoint</button>
+            </div>
+
+            <div class="endpoint-card">
+                <h3>🔴 Live Scores</h3>
+                <span class="method">GET</span>
+                <div class="url">/api/live-scores</div>
+                <p class="description">Get live match scores with real-time updates</p>
+                <button onclick="fetchData('/api/live-scores')">Test Endpoint</button>
+            </div>
+
+            <div class="endpoint-card">
+                <h3>📦 All Data</h3>
+                <span class="method">GET</span>
+                <div class="url">/api/all</div>
+                <p class="description">Get all PSL data (fixtures, results, standings, live scores)</p>
+                <button onclick="fetchData('/api/all')">Test Endpoint</button>
+            </div>
+        </div>
+
+        <div class="response-section">
+            <h2>📄 API Response</h2>
+            <div id="response">Click any "Test Endpoint" button above to see the API response here...</div>
+        </div>
+
+        <div class="footer">
+            <p>Soccer Data © 2025 - Powered by Python & Flask</p>
+            <p style="margin-top: 0.5rem;">
+                <a href="http://localhost:3000" target="_blank">Open Frontend Dashboard →</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        async function fetchData(endpoint) {
+            const responseDiv = document.getElementById('response');
+            responseDiv.innerHTML = '<div class="loading"><div class="spinner"></div> Loading...</div>';
+
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                // Pretty print JSON
+                responseDiv.innerHTML = JSON.stringify(data, null, 2);
+                
+                // Add success styling
+                responseDiv.style.color = '#10b981';
+            } catch (error) {
+                responseDiv.innerHTML = `<span class="error">Error: ${error.message}</span>`;
+                responseDiv.style.color = '#ef4444';
+            }
+        }
+
+        // Auto-test health endpoint on load
+        window.addEventListener('load', () => {
+            fetchData('/api/health');
+        });
+    </script>
+</body>
+</html>
